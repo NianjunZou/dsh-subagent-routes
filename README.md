@@ -38,7 +38,9 @@ delegate_with_choice { description: "精确派发", prompt: "…", provider: "an
 
 - Developer & AI Agent Guide: [AGENTS.md](AGENTS.md)
 - Documentation Map: [docs/README.md](docs/README.md)
-- System Design Document: [docs/DESIGN.md](docs/DESIGN.md)
+- Master System Design Document: [docs/DESIGN.md](docs/DESIGN.md)
+  - [01 — Native Allowlist Sampling & Live Catalog Intersection](docs/design/01-allowlist-and-live-catalog.md)
+  - [02 — Deterministic Fuzzy Resolution, TOCTOU Guard & Dual-Track Dispatch](docs/design/02-fuzzy-resolution-and-dispatch.md)
 - Host External Contracts: [docs/CONTRACTS.md](docs/CONTRACTS.md)
 - Engineering Compliance & Upgrade Standards: [docs/STANDARDS.md](docs/STANDARDS.md)
 - Plugin Manager Details: [docs/DETAIL.md](docs/DETAIL.md) / [docs/DETAIL.zh.md](docs/DETAIL.zh.md)
