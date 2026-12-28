@@ -374,3 +374,25 @@ test('the native allowlist is rechecked after effort validation before activatio
   assert.equal(calls.dynamic.length, 0)
   assert.equal(calls.preflight.length, 0)
 })
+
+test('plugin lifecycle dispose reverses tool registration cleanly and leaves host allowlist unchanged', async () => {
+  const registered = []
+  const baseline = [{ provider: 'anthropic', model: ANTHROPIC_MODELS[0].id }]
+  const ctx = {
+    tools: {
+      register: (definition) => {
+        registered.push(definition)
+        return () => {
+          const idx = registered.indexOf(definition)
+          if (idx >= 0) registered.splice(idx, 1)
+        }
+      },
+    },
+    get: (name) => (name === 'subagentModelSelection' ? { allowedRoutes: () => [...baseline] } : undefined),
+  }
+  const dispose = await apply(ctx)
+  assert.equal(registered.length, 1)
+  dispose()
+  assert.equal(registered.length, 0)
+  assert.deepEqual(baseline, [{ provider: 'anthropic', model: ANTHROPIC_MODELS[0].id }])
+})

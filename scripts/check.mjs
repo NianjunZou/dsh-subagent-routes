@@ -11,11 +11,16 @@ function fail(message) { errors.push(message) }
 
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
 const patch = readFileSync(join(root, 'cordis.patch.yml'), 'utf8')
+const readme = readFileSync(join(root, 'README.md'), 'utf8')
 const hostEntry = readFileSync(join(root, 'src/host/index.js'), 'utf8')
 
 if (pkg.name !== '@pianner/dsh-subagent-routes') fail(`Unexpected package.json name: ${pkg.name}`)
-if (!pkg.engines?.dsh) fail('package.json missing engines.dsh')
+if (!pkg.engines?.dsh || !pkg.engines?.node) fail('package.json missing engines.dsh or engines.node')
 if (pkg.private !== false) fail('package.json private must be false for public release')
+if (pkg.license !== 'MIT') fail(`Expected MIT license, got: ${pkg.license}`)
+for (const scriptName of ['lint', 'test', 'check', 'prepublishOnly']) {
+  if (!pkg.scripts?.[scriptName]) fail(`package.json missing scripts.${scriptName}`)
+}
 
 const escapedName = pkg.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 if (!new RegExp(`^\\s*name:\\s*(['"])${escapedName}\\1\\s*$`, 'm').test(patch)) {
@@ -27,6 +32,13 @@ if (!/export\s+const\s+name\s*=/.test(hostEntry) || !/export\s+async\s+function\
 }
 if (/\bexport\s+default\b/.test(hostEntry)) {
   fail('src/host/index.js must not use export default')
+}
+if (!/return\s+ctx\.tools\.register\s*\(/.test(hostEntry)) {
+  fail('src/host/index.js must return the ctx.tools.register disposer')
+}
+
+if (!readme.includes('PLUGIN-CONTRACT.md') || !readme.includes('CONTRIBUTING.md')) {
+  fail('README.md must link PLUGIN-CONTRACT.md and CONTRIBUTING.md')
 }
 
 for (const lang of ['en', 'zh']) {
@@ -53,6 +65,13 @@ if (!iconStat.isFile() || iconStat.size === 0 || iconStat.size > 256 * 1024) {
 }
 
 const REQUIRED_DOCS = [
+  'AGENTS.md',
+  'CHANGELOG.md',
+  'CONTRIBUTING.md',
+  'LICENSE',
+  'PLUGIN-CONTRACT.md',
+  'README.md',
+  'SECURITY.md',
   'docs/README.md',
   'docs/DESIGN.md',
   'docs/design/01-allowlist-and-live-catalog.md',
@@ -95,6 +114,8 @@ function collectFilesByExt(dir, exts) {
 const markdownFiles = [
   join(root, 'README.md'),
   join(root, 'AGENTS.md'),
+  join(root, 'CONTRIBUTING.md'),
+  join(root, 'PLUGIN-CONTRACT.md'),
   join(root, 'CHANGELOG.md'),
   join(root, 'SECURITY.md'),
   ...collectFilesByExt(join(root, 'docs'), ['.md']),
@@ -103,8 +124,17 @@ const markdownFiles = [
 const codeFiles = [
   ...collectFilesByExt(join(root, 'src'), ['.js', '.mjs']),
   ...collectFilesByExt(join(root, 'tests'), ['.js', '.mjs']),
+  join(root, 'eslint.config.js'),
   join(root, 'scripts/check.mjs'),
 ]
+
+const testText = collectFilesByExt(join(root, 'tests'), ['.js', '.mjs']).map((file) => readFileSync(file, 'utf8')).join('\n')
+if (!/dispose|cleanup|revers/i.test(testText)) {
+  fail('tests/ must cover plugin lifecycle dispose/reversibility')
+}
+if (!/unchanged|allowlist|bypass/i.test(testText)) {
+  fail('tests/ must assert host allowlist integrity and non-mutation')
+}
 
 for (const file of [...codeFiles, ...markdownFiles, join(root, 'package.json'), join(root, 'cordis.patch.yml')]) {
   const text = readFileSync(file, 'utf8')
@@ -146,4 +176,4 @@ if (errors.length > 0) {
   for (const err of errors) console.error(` - ${err}`)
   process.exit(1)
 }
-console.log('CHECK PASSED: manifest, cordis patch, locale/detail, icon, docs, anti-leak, and JS syntax verified.')
+console.log('CHECK PASSED: manifest, cordis patch, plugin contract, locale/detail, icon, docs, tests, anti-leak, and JS syntax verified.')

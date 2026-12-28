@@ -111,7 +111,7 @@ export async function catalog(ctx, args, exec) {
  */
 export async function apply(ctx) {
   const defineTool = await loadDefineTool()
-  ctx.tools.register(defineTool({
+  return ctx.tools.register(defineTool({
     name: DELEGATE_TOOL,
     description: '派发原生子体。指定模型用 query（名称、Agent 或供应商）或 provider+model；留空继承父模型。只在 DSH「子智能体 → Agent 可选择的模型」已保存且当前公布的模型中选；省略档位用模型默认。同名多路由需 provider，未命中不猜测。',
     parameters: {

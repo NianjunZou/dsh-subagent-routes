@@ -37,6 +37,8 @@ delegate_with_choice { description: "精确派发", prompt: "…", provider: "an
 ## Documentation
 
 - Developer & AI Agent Guide: [AGENTS.md](AGENTS.md)
+- Plugin Contract & Reversibility: [PLUGIN-CONTRACT.md](PLUGIN-CONTRACT.md)
+- Contributing Guide: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Documentation Map: [docs/README.md](docs/README.md)
 - Master System Design Document: [docs/DESIGN.md](docs/DESIGN.md)
   - [01 — Native Allowlist Sampling & Live Catalog Intersection](docs/design/01-allowlist-and-live-catalog.md)
@@ -51,5 +53,6 @@ delegate_with_choice { description: "精确派发", prompt: "…", provider: "an
 
 ```sh
 npm ci
+npm run lint
 npm run check
 ```

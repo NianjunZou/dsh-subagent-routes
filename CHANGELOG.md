@@ -2,7 +2,7 @@
 
 ## 1.0.1 — 2026-12-29
 
-- **工程结构标准化与公开化**：按独立 DSH 插件仓库规范重组为 `@pianner/dsh-subagent-routes`，迁移源码至 `src/host/`，补齐 `icon.svg`、`SECURITY.md`、`AGENTS.md`、`docs/{README,DESIGN,CONTRACTS,STANDARDS,DETAIL,DETAIL.zh}.md` 与 `scripts/check.mjs`，对齐 `engines.dsh: ^0.4.0-rc.1` 并清理全部私有测试样例命名。
+- **工程结构与规范化**：按独立 DSH 插件仓库规范重组为 `@pianner/dsh-subagent-routes`，迁移源码至 `src/host/`，补齐 `icon.svg`、`PLUGIN-CONTRACT.md`、`CONTRIBUTING.md`、`SECURITY.md`、`AGENTS.md`、`eslint.config.js`、`.github/workflows/{ci,publish}.yml`、`docs/{README,DESIGN,CONTRACTS,STANDARDS,DETAIL,DETAIL.zh}.md`、`docs/design/*.md` 与 `scripts/check.mjs`，对齐 `engines.dsh: ^0.4.0-rc.1` 并清理全部私有测试样例命名；`apply()` 返回工具注销 disposer，支持无残留停用验证。
 - **白名单与实时目录严格交集**：`delegate_with_choice` 的模糊及精确选模必须先通过 DSH 原生的子智能体模型允许名单，再与当前供应商公布目录取交集；校验档位后、启动子体前再次复核白名单防止撤权绕过。
 - **继承语义不变**：未指定模型时走父路由继承，不强依赖 `llm` 或白名单；省略档位用模型默认；56 项离线单测与 `scripts/check.mjs` 全部通过。
 
