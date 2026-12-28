@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Subagent Model Routes",
+    "description": "Resolve a fuzzy model in the native Host subagent allowlist, narrowed to currently available provider models. Omitted models inherit the parent.",
+    "detail": "docs/DETAIL.md"
+  }
+}

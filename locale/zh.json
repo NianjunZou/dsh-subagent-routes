@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "子智能体模型路由",
+    "description": "按实时目录模糊选择子智能体模型，经原生子智能体入口委派；未指定时沿用父模型。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

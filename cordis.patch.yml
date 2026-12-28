@@ -1,0 +1,7 @@
+# dsh-subagent-routes bundle patch
+#
+# One row: live-catalog fuzzy subagent model selection. It replaces no
+# shipped tools; removing this entry restores the host's native subagents.
+- insert:
+    - id: subagent-routes
+      name: '@pianner/dsh-subagent-routes'
